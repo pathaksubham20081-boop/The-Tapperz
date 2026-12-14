@@ -1,54 +1,100 @@
 /* Contact details. whatsapp is digits only with the country code. */
 var CONTACT = { whatsapp: "916283012740", instagram: "the.tapperz" };
+var PRICE = 999;
 
 (function () {
-  var form = document.getElementById('enquiry');
-  var err = document.getElementById('form-error');
-  var result = document.getElementById('result');
-  var text = document.getElementById('result-text');
-  var wa = document.getElementById('wa-link');
-  var copyBtn = document.getElementById('copy-btn');
-  var copyStatus = document.getElementById('copy-status');
+  function val(f, n) { return f.elements[n] ? f.elements[n].value.trim() : ''; }
 
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var name = form.elements.name.value.trim();
-    var biz = form.elements.business.value.trim();
-    var city = form.elements.city.value;
-    var msg = form.elements.message.value.trim();
-    if (!name || !biz || !city) {
-      err.textContent = 'Please add your name, business name and city.';
-      return;
+  var builders = {
+    order: function (f) {
+      var qty = Math.max(1, parseInt(val(f, 'qty'), 10) || 1);
+      return {
+        need: ['name', 'phone', 'business', 'city', 'address', 'pay'],
+        text: 'Hello THE TAPPERZ, I would like to order GOOGLE REVIEW CARD (NFC+QR).\n\n' +
+          'Name: ' + val(f, 'name') + '\nPhone: ' + val(f, 'phone') + '\nBusiness: ' + val(f, 'business') +
+          '\nCity: ' + val(f, 'city') + '\nDelivery address: ' + val(f, 'address') +
+          '\nQuantity: ' + qty + '\nEstimated total: Rs ' + (qty * PRICE) +
+          '\nPayment: ' + val(f, 'pay') +
+          (val(f, 'link') ? '\nGoogle review link: ' + val(f, 'link') : '') +
+          (val(f, 'message') ? '\nNotes: ' + val(f, 'message') : '')
+      };
+    },
+    service: function (f) {
+      return {
+        need: ['name', 'phone', 'business', 'city', 'issue'],
+        text: 'Hello THE TAPPERZ, I need support with my review card.\n\n' +
+          'Name: ' + val(f, 'name') + '\nPhone: ' + val(f, 'phone') + '\nBusiness: ' + val(f, 'business') +
+          '\nCity: ' + val(f, 'city') + '\nProblem: ' + val(f, 'issue') +
+          (val(f, 'date') ? '\nReceived: ' + val(f, 'date') : '') +
+          (val(f, 'message') ? '\nDetails: ' + val(f, 'message') : '')
+      };
     }
-    err.textContent = '';
-    var body = 'Hello THE TAPPERZ, I would like to know more about your NFC Google review cards.\n\n' +
-      'Name: ' + name + '\nBusiness: ' + biz + '\nCity: ' + city + (msg ? '\nDetails: ' + msg : '');
-    text.value = body;
-    wa.href = 'https://wa.me/' + CONTACT.whatsapp + '?text=' + encodeURIComponent(body);
-    copyStatus.textContent = '';
-    result.hidden = false;
-    result.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  };
+
+  Array.prototype.forEach.call(document.querySelectorAll('form[data-kind]'), function (form) {
+    var box = form.parentNode;
+    var err = form.querySelector('.form-error');
+    var result = box.querySelector('.result');
+    var text = result.querySelector('textarea');
+    var wa = result.querySelector('.wa');
+    var copyBtn = result.querySelector('.copy');
+    var copyStatus = result.querySelector('.copy-status');
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var m = builders[form.getAttribute('data-kind')](form);
+      for (var i = 0; i < m.need.length; i++) {
+        if (!val(form, m.need[i])) {
+          err.textContent = 'Please fill in all the required fields.';
+          form.elements[m.need[i]].focus();
+          return;
+        }
+      }
+      err.textContent = '';
+      text.value = m.text;
+      wa.href = 'https://wa.me/' + CONTACT.whatsapp + '?text=' + encodeURIComponent(m.text);
+      copyStatus.textContent = '';
+      result.hidden = false;
+      result.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+
+    copyBtn.addEventListener('click', function () {
+      function fallback() {
+        text.focus(); text.select();
+        copyStatus.textContent = 'Message selected. Use your keyboard or menu to copy it.';
+      }
+      try {
+        navigator.clipboard.writeText(text.value).then(function () { copyStatus.textContent = 'Copied.'; }, fallback);
+      } catch (x) { fallback(); }
+    });
   });
 
-  copyBtn.addEventListener('click', function () {
-    function fallback() {
-      text.focus();
-      text.select();
-      copyStatus.textContent = 'Message selected. Use your keyboard or menu to copy it.';
-    }
-    try {
-      navigator.clipboard.writeText(text.value).then(function () {
-        copyStatus.textContent = 'Copied.';
-      }, fallback);
-    } catch (x) { fallback(); }
+  /* Live order total */
+  var qty = document.getElementById('o-qty'), total = document.getElementById('o-total');
+  if (qty && total) qty.addEventListener('input', function () {
+    var q = Math.max(1, parseInt(qty.value, 10) || 1);
+    total.textContent = '\u20B9' + (q * PRICE).toLocaleString('en-IN');
   });
 
-  /* Hide the bottom bar while the contact section is on screen. */
+  /* Product gallery */
+  var shot = document.getElementById('shot');
+  Array.prototype.forEach.call(document.querySelectorAll('.thumb'), function (b) {
+    b.addEventListener('click', function () {
+      shot.src = b.getAttribute('data-src');
+      shot.alt = b.getAttribute('data-alt');
+      Array.prototype.forEach.call(document.querySelectorAll('.thumb'), function (x) { x.classList.remove('on'); });
+      b.classList.add('on');
+    });
+  });
+
+  /* Hide the bottom bar while an order, support or contact section is on screen. */
   var dock = document.getElementById('dock');
-  var contact = document.getElementById('contact');
   if ('IntersectionObserver' in window) {
-    new IntersectionObserver(function (entries) {
-      dock.classList.toggle('gone', entries[0].isIntersecting);
-    }, { threshold: 0.25 }).observe(contact);
+    var seen = {};
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { seen[en.target.id] = en.isIntersecting; });
+      dock.classList.toggle('gone', Object.keys(seen).some(function (k) { return seen[k]; }));
+    }, { threshold: 0.2 });
+    ['order', 'service', 'contact'].forEach(function (id) { io.observe(document.getElementById(id)); });
   }
 })();

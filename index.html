@@ -28,12 +28,13 @@
         <span class="brand-name">THE TAPPERZ</span>
       </a>
       <div class="nav-links">
+        <a href="#product">Product</a>
         <a href="#how">How it works</a>
-        <a href="#why">Why cards</a>
-        <a href="#areas">Areas</a>
-        <a href="#team">Team</a>
+        <a href="#faq">FAQ</a>
+        <a href="#service">Support</a>
+        <a href="#contact">Contact</a>
       </div>
-      <a class="btn btn-primary btn-sm" href="#contact">Get your cards</a>
+      <a class="btn btn-primary btn-sm" href="#order">Order now</a>
     </nav>
   </div>
 </header>
@@ -46,8 +47,8 @@
         <h1>More Google <span class="grad">reviews</span>, one tap at a time.</h1>
         <p class="hero-sub">Keep a TAPPERZ card at your counter. Customers tap their phone on it and land straight on your Google review page. No app to install and no searching for your business name.</p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="#contact">Get your cards</a>
-          <a class="btn btn-glass glass" href="#how">See how it works</a>
+          <a class="btn btn-primary" href="#order">Order for ₹999</a>
+          <a class="btn btn-glass glass" href="#product">See the product</a>
         </div>
         <div class="cities">
           <span class="note">Serving</span>
@@ -85,6 +86,39 @@
           </div>
         </div>
         <p class="caption">Example of what your customer sees</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="product">
+    <div class="wrap">
+      <p class="label">The product</p>
+      <h2 class="h2">One card. Your whole review page.</h2>
+      <div class="product glass">
+        <div class="gallery">
+          <div class="shot"><img id="shot" src="assets/product-1.jpg" alt="GOOGLE REVIEW CARD (NFC+QR) on a wooden table" width="1266" height="1116"></div>
+          <div class="thumbs" role="group" aria-label="Product views">
+            <button class="thumb on" type="button" data-src="assets/product-1.jpg" data-alt="GOOGLE REVIEW CARD (NFC+QR) on a wooden table" aria-label="Full view"><img src="assets/product-1.jpg" alt=""></button>
+            <button class="thumb" type="button" data-src="assets/product-2.jpg" data-alt="Close view of the Google logo and five stars" aria-label="Google header close-up"><img src="assets/product-2.jpg" alt=""></button>
+            <button class="thumb" type="button" data-src="assets/product-3.jpg" data-alt="Close view of the QR code" aria-label="QR code close-up"><img src="assets/product-3.jpg" alt=""></button>
+            <button class="thumb" type="button" data-src="assets/product-4.jpg" data-alt="Close view of the tap icon and instructions" aria-label="Tap icon close-up"><img src="assets/product-4.jpg" alt=""></button>
+          </div>
+        </div>
+        <div class="pinfo">
+          <span class="badge">Best seller</span>
+          <h3>GOOGLE REVIEW CARD (NFC+QR)</h3>
+          <div class="price"><b>₹999</b><span>per card</span></div>
+          <ul class="ticks">
+            <li>Tap with an NFC phone <em>or</em> scan the QR code</li>
+            <li>Opens your own Google review page directly</li>
+            <li>Clear acrylic stand for your counter or table</li>
+            <li>No battery, no app, no monthly fee</li>
+          </ul>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#order">Order this card</a>
+            <a class="btn btn-glass glass" href="#faq">Questions?</a>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -182,59 +216,98 @@
     </div>
   </section>
 
+  <section class="section" id="order">
+    <div class="wrap">
+      <div class="contact-grid">
+        <div>
+          <p class="label">Order</p>
+          <h2 class="h2">Order your review cards.</h2>
+          <p class="lede">Fill in your details and we will prepare your order message for WhatsApp. We confirm the details and payment with you before anything is made.</p>
+          <div class="summary glass">
+            <img src="assets/product-1.jpg" alt="">
+            <div><h3>GOOGLE REVIEW CARD (NFC+QR)</h3><p>₹999 per card</p></div>
+          </div>
+          <p class="total" aria-live="polite">Estimated total: <b id="o-total">₹999</b></p>
+        </div>
+        <div class="form-panel glass">
+          <form id="orderform" novalidate data-kind="order">
+            <div class="form-row"><div class="field"><label for="o-name">Your name</label><input id="o-name" name="name" type="text" required autocomplete="name"></div><div class="field"><label for="o-phone">Phone / WhatsApp number</label><input id="o-phone" name="phone" type="tel" required autocomplete="tel" inputmode="tel"></div></div>
+            <div class="form-row"><div class="field"><label for="o-business">Business name</label><input id="o-business" name="business" type="text" required autocomplete="organization"></div><div class="field"><label for="o-city">City</label><select id="o-city" name="city" required><option value="">Select</option><option>Chandigarh</option><option>Mohali</option><option>Kharar</option><option>Another city</option></select></div></div>
+            <div class="field"><label for="o-address">Delivery address</label><input id="o-address" name="address" type="text" required autocomplete="street-address"></div>
+            <div class="field"><label for="o-link">Google review link or Google Maps link (optional)</label><input id="o-link" name="link" type="url"  placeholder="https://"></div>
+            <div class="form-row">
+              <div class="field"><label for="o-qty">Quantity</label><input id="o-qty" name="qty" type="number" min="1" max="500" value="1" inputmode="numeric" required></div>
+              <div class="field"><label for="o-pay">Preferred payment</label><select id="o-pay" name="pay" required><option value="">Select</option><option>UPI</option><option>Cash on delivery</option><option>Discuss on WhatsApp</option></select></div>
+            </div>
+            <div class="field"><label for="o-msg">Notes (optional)</label><textarea id="o-msg" name="message" placeholder="For example, number of outlets or a business name to print."></textarea></div>
+            <button class="btn btn-primary" type="submit">Prepare my order</button>
+            <p class="status form-error" role="alert"></p>
+          </form>
+          <div class="result" hidden>
+            <h3>Your order message is ready</h3>
+            <p>Send it to us on WhatsApp and we will confirm your order.</p>
+            <textarea readonly aria-label="Your order message"></textarea>
+            <div class="cta-row" style="margin-top: 1rem"><a class="btn btn-primary wa" href="#" target="_blank" rel="noopener">Send on WhatsApp</a><button class="btn btn-glass glass copy" type="button">Copy message</button></div>
+            <p class="status copy-status" role="status"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="service">
+    <div class="wrap">
+      <div class="contact-grid">
+        <div>
+          <p class="label">Service and support</p>
+          <h2 class="h2">Card not working? Tell us.</h2>
+          <p class="lede">If your card does not open the right page, will not scan or needs a new review link, send us the details and we will help you on WhatsApp.</p>
+          <ul class="reach"><li><span class="k">Common fixes</span><span class="v">Wrong link, link change, QR not scanning, tap not detected, damaged card</span></li></ul>
+        </div>
+        <div class="form-panel glass">
+          <form id="serviceform" novalidate data-kind="service">
+            <div class="form-row"><div class="field"><label for="s-name">Your name</label><input id="s-name" name="name" type="text" required autocomplete="name"></div><div class="field"><label for="s-phone">Phone / WhatsApp number</label><input id="s-phone" name="phone" type="tel" required autocomplete="tel" inputmode="tel"></div></div>
+            <div class="form-row"><div class="field"><label for="s-business">Business name</label><input id="s-business" name="business" type="text" required autocomplete="organization"></div><div class="field"><label for="s-city">City</label><select id="s-city" name="city" required><option value="">Select</option><option>Chandigarh</option><option>Mohali</option><option>Kharar</option><option>Another city</option></select></div></div>
+            <div class="field"><label for="s-issue">What is the problem?</label><select id="s-issue" name="issue" required><option value="">Select</option><option>Card opens the wrong page</option><option>I want to change my review link</option><option>QR code does not scan</option><option>Phone does not detect the tap</option><option>Card is damaged or missing</option><option>Something else</option></select></div>
+            <div class="field"><label for="s-date">Roughly when did you get the card? (optional)</label><input id="s-date" name="date" type="text"  placeholder="For example, November 2026"></div>
+            <div class="field"><label for="s-msg">Describe what is happening</label><textarea id="s-msg" name="message" placeholder="Which phone did you try? What did you see?"></textarea></div>
+            <button class="btn btn-primary" type="submit">Prepare my support request</button>
+            <p class="status form-error" role="alert"></p>
+          </form>
+          <div class="result" hidden>
+            <h3>Your request is ready</h3>
+            <p>Send it to us on WhatsApp and we will get back to you.</p>
+            <textarea readonly aria-label="Your support message"></textarea>
+            <div class="cta-row" style="margin-top: 1rem"><a class="btn btn-primary wa" href="#" target="_blank" rel="noopener">Send on WhatsApp</a><button class="btn btn-glass glass copy" type="button">Copy message</button></div>
+            <p class="status copy-status" role="status"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap">
+      <p class="label">FAQ</p>
+      <h2 class="h2">Good to know before you order.</h2>
+      <div class="faq"><details class="qa glass"><summary>How does the card work?</summary><p>Customers tap their NFC phone on the card, or scan the QR code with any phone camera. Your Google review page opens straight away.</p></details><details class="qa glass"><summary>Do customers need an app?</summary><p>No. Both the tap and the QR scan work with the phone’s built-in features.</p></details><details class="qa glass"><summary>Will it work on my customers’ phones?</summary><p>Tap works on NFC-enabled iPhones and Android phones. The QR code works on every phone with a camera.</p></details><details class="qa glass"><summary>What do I need to give you?</summary><p>Your business name and your Google review link. If you do not have the link, tell us your business name and city and we will help you find it.</p></details><details class="qa glass"><summary>Does the card need charging?</summary><p>No. It has no battery and nothing to recharge.</p></details><details class="qa glass"><summary>What if the card stops working?</summary><p>Use the support form on this page. Tell us what is happening and we will get back to you on WhatsApp.</p></details><details class="qa glass"><summary>Can I order for more than one outlet?</summary><p>Yes. Choose the quantity in the order form and mention your outlets in the notes.</p></details></div>
+    </div>
+  </section>
+
   <section class="section" id="contact">
     <div class="wrap">
       <div class="contact-grid">
         <div>
-          <p class="label">Get your cards</p>
-          <h2 class="h2">Tell us about your business.</h2>
-          <p class="lede">Share your business name and city. We will get back to you with details and pricing.</p>
-          <ul class="reach">
+          <p class="label">Contact</p>
+          <h2 class="h2">Prefer to talk first?</h2>
+          <p class="lede">Message us any time. Share your business name and city and we will reply with details.</p>
+        </div>
+        <div class="form-panel glass">
+          <ul class="reach" style="margin-top:0">
             <li><span class="k">WhatsApp</span><a class="v" href="https://wa.me/916283012740" target="_blank" rel="noopener">+91 62830 12740</a></li>
             <li><span class="k">Instagram</span><a class="v" href="https://instagram.com/the.tapperz" target="_blank" rel="noopener">@the.tapperz</a></li>
             <li><span class="k">Areas</span><span class="v">Chandigarh, Mohali and Kharar</span></li>
           </ul>
-        </div>
-        <div class="form-panel glass">
-          <form id="enquiry" novalidate>
-            <div class="form-row">
-              <div class="field">
-                <label for="f-name">Your name</label>
-                <input id="f-name" name="name" type="text" autocomplete="name" required>
-              </div>
-              <div class="field">
-                <label for="f-biz">Business name</label>
-                <input id="f-biz" name="business" type="text" autocomplete="organization" required>
-              </div>
-            </div>
-            <div class="field">
-              <label for="f-city">City</label>
-              <select id="f-city" name="city" required>
-                <option value="">Select your city</option>
-                <option>Chandigarh</option>
-                <option>Mohali</option>
-                <option>Kharar</option>
-                <option>Another city</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="f-msg">Anything else we should know (optional)</label>
-              <textarea id="f-msg" name="message" placeholder="For example, how many cards you need or how many outlets you have."></textarea>
-            </div>
-            <button class="btn btn-primary" type="submit">Prepare my message</button>
-            <p class="status" id="form-error" role="alert"></p>
-          </form>
-
-          <div class="result" id="result" hidden>
-            <h3>Your message is ready</h3>
-            <p>Send it to us on WhatsApp and we will reply with details and pricing.</p>
-            <textarea id="result-text" readonly aria-label="Your message"></textarea>
-            <div class="cta-row" style="margin-top: 1rem">
-              <a class="btn btn-primary" id="wa-link" href="#" target="_blank" rel="noopener">Send on WhatsApp</a>
-              <button class="btn btn-glass glass" id="copy-btn" type="button">Copy message</button>
-            </div>
-            <p class="status" id="copy-status" role="status"></p>
-          </div>
         </div>
       </div>
     </div>
@@ -248,6 +321,8 @@
       <div class="foot-links">
         <a href="https://wa.me/916283012740" target="_blank" rel="noopener">WhatsApp</a>
         <a href="https://instagram.com/the.tapperz" target="_blank" rel="noopener">Instagram</a>
+        <a href="#order">Order</a>
+        <a href="#service">Support</a>
         <a href="#top">Back to top</a>
       </div>
     </div>
