@@ -369,3 +369,38 @@ html { scroll-padding-top: 90px; }
 /* Round 3: portrait product photos */
 .shot { aspect-ratio: 3 / 4; max-height: 640px; margin-inline: auto; }
 .thumb { aspect-ratio: 3 / 4; }
+
+/* Round 4 */
+.get { margin: 0 0 1.6rem; padding: 1rem 1.2rem; border-radius: 18px; background: var(--field); border: 1px solid var(--glass-line); }
+.get h4 { margin: 0 0 .5rem; font-family: var(--font-display); font-size: 1rem; }
+.get ul { margin: 0; padding-left: 1.2rem; color: var(--muted); }
+.warn { color: var(--accent); font-weight: 700; margin-top: .6rem; font-size: .92rem; }
+.ticks.small { margin: 1.2rem 0 0; font-size: .93rem; color: var(--muted); gap: .5rem; }
+.step-no { font-size: 1.1rem; }
+.tablewrap { margin-top: 2rem; border-radius: 24px; overflow-x: auto; }
+.cmp { width: 100%; border-collapse: collapse; min-width: 560px; font-size: .95rem; }
+.cmp th, .cmp td { text-align: left; padding: .9rem 1.1rem; border-bottom: 1px solid var(--glass-line); vertical-align: top; }
+.cmp thead th { font-family: var(--font-display); }
+.cmp thead th:last-child, .cmp tbody td:last-child { color: var(--accent); font-weight: 700; }
+.cmp tbody th { color: var(--muted); font-weight: 500; }
+.cmp tbody tr:last-child > * { border-bottom: 0; }
+.inds { display: grid; gap: 1rem; margin-top: 2.5rem; }
+@media (min-width: 700px) { .inds { grid-template-columns: repeat(3, 1fr); } }
+.ind { border-radius: 24px; padding: 1.3rem 1.4rem; }
+.ind h3 { font-family: var(--font-display); font-size: 1.05rem; }
+.ind p { color: var(--muted); margin-top: .4rem; font-size: .95rem; }
+.demo { width: 100%; max-width: 820px; margin-top: 2rem; border-radius: 24px; border: 1px solid var(--glass-line); background: #000; }
+.legal { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin-top: 1.75rem; }
+.legal a { color: var(--muted); text-decoration: none; font-size: .92rem; }
+.legal a:hover { color: var(--accent); }
+.faq a { color: var(--accent); }
+.policy { padding-block: 2rem 4rem; }
+.pbox { border-radius: 26px; padding: 1.5rem 1.75rem; margin-top: 1.25rem; scroll-margin-top: 1rem; }
+.pbox h2 { font-family: var(--font-display); font-size: 1.35rem; margin-bottom: .6rem; }
+.pbox p { color: var(--muted); margin-top: .7rem; max-width: 70ch; }
+.pbox b { color: var(--fg); }
+body:has(.policy) { padding-bottom: 2rem; }
+/* gentle reveal, only when JS is on */
+.js .rv { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+.js .rv.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .js .rv { opacity: 1; transform: none; transition: none; } }

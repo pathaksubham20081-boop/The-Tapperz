@@ -1,17 +1,20 @@
 /* Contact details. whatsapp is digits only with the country code. */
 var CONTACT = { whatsapp: "916283012740", instagram: "the.tapperz" };
 var PRICE = 999;
+/* Optional: set a business email and it appears in the footer. Leave empty to hide. */
+CONTACT.email = "";
 
 (function () {
   function val(f, n) { return f.elements[n] ? f.elements[n].value.trim() : ''; }
 
   var builders = {
     order: function (f) {
-      var qty = Math.max(1, parseInt(val(f, 'qty'), 10) || 1);
+      var qty = Math.max(1, Math.min(500, parseInt(val(f, 'qty'), 10) || 1));
+      var d = new Date(), ref = 'TPZ-' + String(d.getFullYear()).slice(2) + ('0' + (d.getMonth() + 1)).slice(-2) + ('0' + d.getDate()).slice(-2) + '-' + Math.floor(1000 + Math.random() * 9000);
       return {
         need: ['name', 'phone', 'business', 'city', 'address', 'pay'],
         text: 'Hello THE TAPPERZ, I would like to order GOOGLE REVIEW CARD (NFC+QR).\n\n' +
-          'Name: ' + val(f, 'name') + '\nPhone: ' + val(f, 'phone') + '\nBusiness: ' + val(f, 'business') +
+          'Order ref: ' + ref + '\nName: ' + val(f, 'name') + '\nPhone: ' + val(f, 'phone') + '\nBusiness: ' + val(f, 'business') +
           '\nCity: ' + val(f, 'city') + '\nDelivery address: ' + val(f, 'address') +
           '\nQuantity: ' + qty + '\nEstimated total: Rs ' + (qty * PRICE) +
           '\nPayment: ' + val(f, 'pay') +
@@ -50,6 +53,12 @@ var PRICE = 999;
           return;
         }
       }
+      var digits = val(form, 'phone').replace(/[^0-9]/g, '').replace(/^(91|0)(?=[0-9]{10}$)/, '');
+      if (!/^[6-9][0-9]{9}$/.test(digits)) {
+        err.textContent = 'Please enter a valid 10-digit mobile number.';
+        form.elements.phone.focus();
+        return;
+      }
       err.textContent = '';
       text.value = m.text;
       wa.href = 'https://wa.me/' + CONTACT.whatsapp + '?text=' + encodeURIComponent(m.text);
@@ -68,6 +77,19 @@ var PRICE = 999;
       } catch (x) { fallback(); }
     });
   });
+
+  /* Footer email, demo video and reveal animation */
+  var em = document.getElementById('email-link');
+  if (CONTACT.email && em) { em.href = 'mailto:' + CONTACT.email; em.textContent = CONTACT.email; em.hidden = false; }
+  var demo = document.getElementById('demo');
+  if (demo && window.fetch) fetch('assets/demo.mp4', { method: 'HEAD' }).then(function (r) { if (r.ok) demo.hidden = false; }, function () {});
+  document.documentElement.classList.add('js');
+  var rv = document.querySelectorAll('.step, .tile, .ind, .person, .city, .qa, .product, .path, .tablewrap');
+  Array.prototype.forEach.call(rv, function (el) { el.classList.add('rv'); });
+  if ('IntersectionObserver' in window) {
+    var ro = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); ro.unobserve(e.target); } }); }, { threshold: 0.08 });
+    Array.prototype.forEach.call(rv, function (el) { ro.observe(el); });
+  } else { Array.prototype.forEach.call(rv, function (el) { el.classList.add('in'); }); }
 
   /* Live order total */
   var qty = document.getElementById('o-qty'), total = document.getElementById('o-total');
