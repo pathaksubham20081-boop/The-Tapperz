@@ -119,4 +119,59 @@ CONTACT.email = "";
     }, { threshold: 0.2 });
     ['order', 'service', 'contact'].forEach(function (id) { io.observe(document.getElementById(id)); });
   }
+
+  /* Glass spotlight, scroll progress, count-up, star demo, photo tilt */
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.addEventListener('pointermove', function (e) {
+    var g = e.target.closest && e.target.closest('.glass');
+    if (!g) return;
+    var r = g.getBoundingClientRect();
+    g.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+    g.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  }, { passive: true });
+  var prog = document.getElementById('prog');
+  function onScroll() {
+    var m = document.documentElement.scrollHeight - innerHeight;
+    prog.style.width = (m > 0 ? Math.min(100, scrollY / m * 100) : 0) + '%';
+  }
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-count]'), function (el) {
+    var end = +el.getAttribute('data-count'), pre = el.getAttribute('data-prefix') || '', suf = el.getAttribute('data-suffix') || '';
+    function paint(v) { el.textContent = pre + v + suf; }
+    if (reduce || !('IntersectionObserver' in window)) return;
+    paint(0);
+    var o = new IntersectionObserver(function (es) {
+      if (!es[0].isIntersecting) return;
+      o.disconnect();
+      var t0 = performance.now();
+      (function step(t) {
+        var p = Math.min(1, (t - t0) / 1200);
+        paint(Math.round(end * (1 - Math.pow(1 - p, 3))));
+        if (p < 1) requestAnimationFrame(step);
+      })(t0);
+    }, { threshold: 0.6 });
+    o.observe(el);
+  });
+
+  var stars = document.querySelectorAll('#tryStars button'), tmsg = document.getElementById('tryMsg');
+  Array.prototype.forEach.call(stars, function (b, i) {
+    b.addEventListener('click', function () {
+      Array.prototype.forEach.call(stars, function (x, j) {
+        x.classList.toggle('on', j <= i); x.classList.remove('pop');
+        if (j <= i && !reduce) setTimeout(function () { x.classList.add('pop'); }, j * 70);
+      });
+      tmsg.textContent = 'Done in one tap. Your customers pick their own honest rating.';
+    });
+  });
+
+  var shotBox = document.querySelector('.shot');
+  if (shotBox && !reduce && matchMedia('(hover: hover)').matches) {
+    shotBox.addEventListener('pointermove', function (e) {
+      var r = shotBox.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      shotBox.style.transform = 'perspective(900px) rotateY(' + (x * 8) + 'deg) rotateX(' + (-y * 8) + 'deg)';
+    });
+    shotBox.addEventListener('pointerleave', function () { shotBox.style.transform = ''; });
+  }
 })();

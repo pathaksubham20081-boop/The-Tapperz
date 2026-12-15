@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<div class="prog" id="prog" aria-hidden="true"></div>
 <div class="ambient" aria-hidden="true"><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i></div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -97,6 +98,17 @@
     </div>
   </section>
 
+  <div class="ticker" aria-hidden="true"><div class="tk-track"><span>Tap or scan</span><span>No app needed</span><span>No battery</span><span>₹999 one-time</span><span>Valid 5 years</span><span>Chandigarh · Mohali · Kharar</span><span>Honest reviews</span><span>Tap or scan</span><span>No app needed</span><span>No battery</span><span>₹999 one-time</span><span>Valid 5 years</span><span>Chandigarh · Mohali · Kharar</span><span>Honest reviews</span></div></div>
+
+  <section class="stats" aria-label="At a glance">
+    <div class="wrap stats-grid">
+      <div class="stat glass"><b><span data-count="999" data-prefix="₹">₹999</span></b><p>one-time payment</p></div>
+      <div class="stat glass"><b><span data-count="5" data-suffix=" yrs">5 yrs</span></b><p>of use per card</p></div>
+      <div class="stat glass"><b><span data-count="1" data-suffix=" tap">1 tap</span></b><p>or one scan to your review page</p></div>
+      <div class="stat glass"><b><span data-count="17" data-prefix="≈ ₹">≈ ₹17</span></b><p>per month over 5 years</p></div>
+    </div>
+  </section>
+
   <section class="paths" aria-label="Choose what you need">
     <div class="wrap paths-grid">
       <a class="path glass p-shop" href="#shop"><span class="p-ico" aria-hidden="true">🛒</span><div><h3>Shop</h3><p>Buy the GOOGLE REVIEW CARD (NFC+QR) for ₹999.</p></div><span class="go" aria-hidden="true">→</span></a>
@@ -156,6 +168,27 @@
         </div>
       </div>
       <p class="fine">Works with NFC-enabled iPhone and Android phones. The card needs no battery and no charging.</p>
+    </div>
+  </section>
+
+  <section class="section" id="try">
+    <div class="wrap try-grid">
+      <div>
+        <p class="label">Try it yourself</p>
+        <h2 class="h2">Feel how easy it is.</h2>
+        <p class="lede">Tap a star to see what your customers experience. They always choose their own rating.</p>
+      </div>
+      <div class="try-stage">
+        <div class="orb o1" aria-hidden="true"></div><div class="orb o2" aria-hidden="true"></div>
+        <div class="try-phone glass">
+          <div class="try-biz">Your Business</div>
+          <div class="try-ask">How was your visit?</div>
+          <div class="try-stars" id="tryStars" role="group" aria-label="Choose a star rating">
+            <button type="button" aria-label="1 star">★</button><button type="button" aria-label="2 stars">★</button><button type="button" aria-label="3 stars">★</button><button type="button" aria-label="4 stars">★</button><button type="button" aria-label="5 stars">★</button>
+          </div>
+          <p class="try-msg" id="tryMsg" role="status">Tap a star</p>
+        </div>
+      </div>
     </div>
   </section>
 
